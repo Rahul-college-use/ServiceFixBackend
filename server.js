@@ -18,7 +18,13 @@ const app = express();
 // CORS (Local Vite + Deployed frontend)
 app.use(
   cors({
-    origin: ["https://service-frontend-r32mm14hs-rahul-college-uses-projects.vercel.app","https://service-frontend-r32mm14hs-rahul-college-uses-projects.vercel.app/"],
+    origin: [
+      "http://localhost:5173",
+      "https://service-frontend-r32mm14hs-rahul-college-uses-projects.vercel.app",
+      "https://service-frontend-rouge.vercel.app",
+      "https://service-frontend-git-main-rahul-college-uses-projects.vercel.app",
+      "https://service-frontend-r32mm14hs-rahul-college-uses-projects.vercel.app"
+    ],
     credentials: true,
     allowedHeaders: ['Content-Type', 'Authorization', 'x-auth-token'],
   })

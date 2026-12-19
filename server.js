@@ -36,10 +36,8 @@ const corsOptions = {
   allowedHeaders: ['Content-Type', 'Authorization', 'x-auth-token'],
 };
 
-// Apply CORS before all routes
+// Apply CORS before all routes (handles OPTIONS preflight automatically)
 app.use(cors(corsOptions));
-// Handle preflight OPTIONS requests explicitly
-app.options('/(*)', cors(corsOptions));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

@@ -13,10 +13,7 @@ const ComplaintRouter = require('./routers/complaintRouter.js');
 
 const app = express();
 
-// Connect Database
-connectDB();
-
-// CORS Configuration (Local Vite + Deployed Frontend)
+// 1. CORS Configuration
 const allowedOrigins = [
   'https://service-frontend-rouge.vercel.app',
   'http://localhost:5173',
@@ -26,21 +23,41 @@ const allowedOrigins = [
 const corsOptions = {
   origin: (origin, callback) => {
     // Allow requests with no origin (like Postman, mobile apps, curl)
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin) return callback(null, true);
+
+    // Trailing slash हटाकर चेक करें
+    const normalizedOrigin = origin.replace(/\/$/, '');
+    if (allowedOrigins.includes(normalizedOrigin)) {
       return callback(null, true);
     }
-    return callback(new Error(`CORS blocked for origin: ${origin}`));
+
+    // 500 error फेंकने के बजाय साफ reject करें
+    return callback(null, false);
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'x-auth-token'],
 };
 
-// Apply CORS before all routes (handles OPTIONS preflight automatically)
+// Apply CORS before all routes (handles OPTIONS preflight automatically in Express 5)
 app.use(cors(corsOptions));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// 2. Serverless-safe DB Connection Middleware
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error('DB Connection Error:', err.message);
+    res.status(500).json({
+      success: false,
+      message: 'Database connection failed',
+    });
+  }
+});
 
 app.get('/', (req, res) => {
   res.json({ success: true, message: 'QuickFix Backend Working' });
@@ -75,8 +92,8 @@ app.use((err, req, res, next) => {
 // Export for Vercel Serverless Functions
 module.exports = app;
 
-// Only listen locally (Vercel handles the server automatically)
-if (process.env.NODE_ENV !== 'production') {
+// Only listen locally (Vercel sets process.env.VERCEL = '1')
+if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 3000;
   app.listen(PORT, () => {
     console.log(`Server running on : http://localhost:${PORT}`);

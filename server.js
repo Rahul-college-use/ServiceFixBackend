@@ -18,6 +18,9 @@ const allowedOrigins = [
   'https://service-frontend-rouge.vercel.app',
   'http://localhost:5173',
   'http://localhost:3000',
+  "https://localhost",     // Capacitor Android ऐप के लिए (https)
+  "http://localhost",      // अगर कभी http से चले तो
+  "capacitor://localhost"
 ];
 
 const corsOptions = {

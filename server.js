@@ -22,6 +22,7 @@ app.use(
       "http://localhost:5173",
       "https://service-frontend-r32mm14hs-rahul-college-uses-projects.vercel.app",
       "https://service-frontend-rouge.vercel.app",
+      "https://service-frontend-rouge.vercel.app/",
       "https://service-frontend-git-main-rahul-college-uses-projects.vercel.app",
       "https://service-frontend-r32mm14hs-rahul-college-uses-projects.vercel.app"
     ],

@@ -7,7 +7,7 @@ const {
   getAllUsers,
   getAllBookings, // <-- 1. Ye import add karein
 } = require('../controllers/adminController');
-const { verifyToken } = require('../middleware/auth');
+const { verifyToken } = require('../middleware/Auth.js');
 
 router.get('/workers', verifyToken, getAllWorkers);
 router.patch('/workers/:id', verifyToken, approveWorker);

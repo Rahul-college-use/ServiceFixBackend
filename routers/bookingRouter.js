@@ -7,7 +7,7 @@ const {
     updateBookingStatus,
     cancelBookingByUser
 } = require('../controllers/bookingController');
-const { verifyToken } = require('../middleware/auth');
+const { verifyToken } = require('../middleware/Auth.js');
 
 router.post('/', verifyToken, createBooking);
 router.get('/me', verifyToken, getMyBookings);

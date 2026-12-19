@@ -8,7 +8,7 @@ const {
     getWorkers,
     getMyProfile
 } = require('../controllers/workerController');
-const { verifyToken } = require('../middleware/auth.js');
+const { verifyToken } = require('../middleware/Auth.js');
 router.post('/fcm-token', verifyToken, async (req, res) => {
   try {
     const { fcmToken } = req.body;

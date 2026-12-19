@@ -11,21 +11,36 @@ const ServiceRouter = require('./routers/serviceRouter.js');
 const BookingRouter = require('./routers/bookingRouter.js');
 const ComplaintRouter = require('./routers/complaintRouter.js');
 
-connectDB();
-
 const app = express();
 
-// CORS (Local Vite + Deployed frontend)
-app.use(
-  cors({
-    origin: [
-      "https://service-frontend-rouge.vercel.app",
-      "https://service-frontend-rouge.vercel.app/",
-    ],
-    credentials: true,
-    allowedHeaders: ['Content-Type', 'Authorization', 'x-auth-token'],
-  })
-);
+// Connect Database
+connectDB();
+
+// CORS Configuration (Local Vite + Deployed Frontend)
+const allowedOrigins = [
+  'https://service-frontend-rouge.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:3000',
+];
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like Postman, mobile apps, curl)
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'x-auth-token'],
+};
+
+// Apply CORS before all routes
+app.use(cors(corsOptions));
+// Handle preflight OPTIONS requests explicitly
+app.options('*', cors(corsOptions));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -59,7 +74,13 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on : http://localhost:${PORT}`);
-});
+// Export for Vercel Serverless Functions
+module.exports = app;
+
+// Only listen locally (Vercel handles the server automatically)
+if (process.env.NODE_ENV !== 'production') {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Server running on : http://localhost:${PORT}`);
+  });
+}

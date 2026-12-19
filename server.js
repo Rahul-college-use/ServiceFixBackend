@@ -19,12 +19,8 @@ const app = express();
 app.use(
   cors({
     origin: [
-      "http://localhost:5173",
-      "https://service-frontend-r32mm14hs-rahul-college-uses-projects.vercel.app",
       "https://service-frontend-rouge.vercel.app",
       "https://service-frontend-rouge.vercel.app/",
-      "https://service-frontend-git-main-rahul-college-uses-projects.vercel.app",
-      "https://service-frontend-r32mm14hs-rahul-college-uses-projects.vercel.app"
     ],
     credentials: true,
     allowedHeaders: ['Content-Type', 'Authorization', 'x-auth-token'],
